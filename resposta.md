@@ -1,5 +1,8 @@
 // Exercicio 1
+
+
 use loja_virtual
+
 
 db.produtos.insertOne({
   nome: "Smartphone Galaxy A15",
@@ -10,6 +13,7 @@ db.produtos.insertOne({
   cor: "Azul"
 })
 
+
 db.produtos.insertMany([
   {
     nome: "MongoDB na Pratica",
@@ -19,6 +23,7 @@ db.produtos.insertMany([
     editora: "Tech Books",
     paginas: 320
   },
+  
   {
     nome: "Camiseta Basica",
     categoria: "Roupas",
@@ -32,26 +37,36 @@ db.produtos.insertMany([
 ----------------------------------------------------------------------------------
 
 // Exercicio 2
+
+
 db.produtos.find()
+
 
 db.produtos.find({ preco: { $gt: 100 } })
 
+
 db.produtos.find({ categoria: "Eletronicos" })
 
+
 db.produtos.find({}, { nome: 1, preco: 1, _id: 0 })
+
 
 ----------------------------------------------------------------------------------
 
 // Exercicio 3
+
+
 db.produtos.updateOne(
   { nome: "Smartphone Galaxy A15" },
   { $set: { preco: 1199.00 } }
 )
 
+
 db.produtos.updateMany(
   {},
   { $set: { estoque: 10 } }
 )
+
 
 db.produtos.updateMany(
   { categoria: "Roupas" },
@@ -61,6 +76,9 @@ db.produtos.updateMany(
 ----------------------------------------------------------------------------------
 
 // Exercicio 4
+
+
 db.produtos.deleteOne({ nome: "Smartphone Galaxy A15" })
+
 
 db.produtos.deleteMany({ categoria: "Livros" })
